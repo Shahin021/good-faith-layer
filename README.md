@@ -697,6 +697,20 @@ get_protection_pool()
 
 ---
 
+## Use it in your own project
+
+Good Faith Layer is a single Intelligent Contract (`contracts/good_faith_layer.py`) plus a policy you can copy and adapt. To add pre-agreed payment liability to your own agentic marketplace, payment rail or escrow:
+
+1. **Copy the contract and a policy.** Take `contracts/good_faith_layer.py` and the two files in `policies/`. Edit `gfl-standard-v1.txt` and `gfl-standard-v1-checks.json` to describe *your* standard: which checks a recipient must run before accepting a payment, and how fresh an attestation must be.
+2. **Deploy.** The constructor takes one argument, the address allowed to flag payments after acceptance (`flag_authority`). Deploy it from GenLayer Studio or your usual GenLayer toolchain.
+3. **Wire your platform to the loop.** Your platform plays the owner role: register the policy and your attester, then fund the protection pool and platform bond. Each payment then follows `register_payment` → `attest` → `accept_payment` → (later) `flag_payment` → `open_claim`.
+4. **Read the outcome.** Use `get_verdict`, `get_paid_out` and `get_claim_balance` to show users who bore the loss and why (`get_reasoning`).
+5. **Check your fork still behaves.** Run the deterministic suite (see *Verification*) after changing the policy or contract, and the hosted scenario tests before going live.
+
+The six folders in `scenarios/` are ready-made examples of each verdict path and are the quickest way to see what your integration should expect.
+
+---
+
 ## Who uses this first?
 
 The first adopter is not the entire payments ecosystem.
@@ -836,3 +850,9 @@ Current evidence supports these scoped claims:
 - every tested hosted injection bypass ended `REVIEW_REQUIRED` with zero payout
 
 None of those results is presented as a claim of universal accuracy, universal safety, or complete prompt-injection robustness.
+
+---
+
+## License
+
+MIT. See [LICENSE](LICENSE).
